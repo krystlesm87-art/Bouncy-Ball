@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bouncing and Growing Ball</title>
+    <style>
+        /* Makes the screen completely white and hides scrollbars */
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: white;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: sans-serif;
+        }
+
+        /* Styles the bouncing ball */
+        #ball {
+            width: 50px;
+            height: 50px;
+            background-color: #3498db; /* A nice blue color */
+            border-radius: 50%; /* Makes it a perfect circle */
+            position: absolute;
+        }
+
+        /* Styles the message after the pop */
+        #message {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #333;
+            display: none;
+            user-select: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="ball"></div>
+    <div id="message">I'm bored</div>
+
+    <script>
+        const ball = document.getElementById('ball');
+        const message = document.getElementById('message');
+        
+        // Dynamic size tracking
+        let size = 50;
+        const maxSize = 300; // The size at which the ball pops
+        const growthRate = 0.2; // How fast the ball grows per frame
+        
+        // Initial position
+        let x = Math.random() * (window.innerWidth - size);
+        let y = Math.random() * (window.innerHeight - size);
+        
+        // Speed and direction (increased from 4 to 8 for faster movement)
+        let dx = 8;
+        let dy = 8;
+
+        function animate() {
+            // Grow the ball
+            size += growthRate;
+            
+            // Check if it's time to pop
+            if (size >= maxSize) {
+                ball.style.display = 'none'; // Pop the ball
+                message.style.display = 'block'; // Show the message
+                return; // Stop the animation loop
+            }
+
+            // Apply size updates to the element
+            ball.style.width = size + 'px';
+            ball.style.height = size + 'px';
+
+            // Move the ball
+            x += dx;
+            y += dy;
+
+            // Bounce off left or right walls, accounting for changing size
+            if (x + size >= window.innerWidth) {
+                x = window.innerWidth - size;
+                dx = -dx;
+            } else if (x <= 0) {
+                x = 0;
+                dx = -dx;
+            }
+
+            // Bounce off top or bottom walls, accounting for changing size
+            if (y + size >= window.innerHeight) {
+                y = window.innerHeight - size;
+                dy = -dy;
+            } else if (y <= 0) {
+                y = 0;
+                dy = -dy;
+            }
+
+            // Apply the new position
+            ball.style.left = x + 'px';
+            ball.style.top = y + 'px';
+
+            // Keep the animation looping
+            requestAnimationFrame(animate);
+        }
+
+        // Start the animation
+        animate();
+
+        // Adjust positions if the window gets resized
+        window.addEventListener('resize', () => {
+            if (x + size > window.innerWidth) x = window.innerWidth - size;
+            if (y + size > window.innerHeight) y = window.innerHeight - size;
+        });
+    </script>
+</body>
+</html>
